@@ -1,0 +1,689 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Your new color palette */
+    --primary-color: #1AA06D;       /* Vibrant Green - Used for accents, buttons, and links (Brightest) */
+    --secondary-color: #0B3221;     /* Dark Green - Used for main headings, footer, and subtle backgrounds */
+    --background-color: #09110D;    /* Almost Black/Very Dark Green - Main body background (Darkest) */
+    --text-color: #F8F9FA;          /* White/Off-White - General text color for contrast */
+    --light-bg: #135E3D;            /* Medium Green - Used for section backgrounds and hover effects */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    /* This enables smooth scrolling when clicking on navigation links */
+    scroll-behavior: smooth; 
+}
+
+/* --- Navigation Bar (Header) Styles --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--background-color); /* Changed from white to medium green */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Darker shadow for dark mode */
+    position: sticky; /* Makes the navigation bar stay at the top */
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li {
+    margin-left: 20px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--text-color); /* Changed from secondary to text for better contrast */
+    font-weight: 600;
+    padding: 0.5rem 0;
+    transition: background-color 0.8s ease-in-out, color 0.8s ease-in-out;
+}
+
+.navbar ul li a:hover {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* --- General Section Styles --- */
+.content-section {
+    padding: 60px 10%;
+    min-height: 100vh;
+    background-color: var(--background-color); /* Kept background dark */
+    margin-bottom: 5vh;
+    margin-top: 5vh;
+}
+
+
+
+.content-section h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color); /* Changed to primary for high visibility */
+    margin-bottom: 25px;
+    border-bottom: 3px solid var(--light-bg); /* Used light-bg for subtle separation */
+    display: inline-block;
+    padding-top: 20px;
+    padding-bottom: 5px;
+}
+
+.resume-subsection {
+    margin-bottom: 40px;
+    padding: 20px;
+    border-left: 3px solid var(--primary-color); /* Highlight section start */
+    background-color: var(--secondary-color); /* Darker background for subsection */
+    border-radius: 5px;
+}
+
+.resume-subsection h3 {
+    font-size: 1.75rem;
+    color: var(--text-color); /* Use white for section titles */
+    margin-bottom: 15px;
+    border-bottom: 1px dashed var(--light-bg);
+    padding-bottom: 5px;
+}
+
+.resume-subsection ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.experience-item, .education-item, .training-item {
+    margin-bottom: 20px;
+    border-bottom: 1px dotted rgba(248, 249, 250, 0.2); /* Light separator */
+    padding-bottom: 10px;
+}
+
+.experience-item h4, .education-item h4, .training-item h4 {
+    color: var(--primary-color); /* Title in primary color */
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+}
+
+.experience-item p, .education-item p, .training-item p, .duration {
+    font-size: 0.9rem;
+    color: rgba(248, 249, 250, 0.7); /* Slightly muted text */
+    margin-bottom: 5px;
+}
+
+.experience-item ul {
+    list-style: disc;
+    margin-left: 20px;
+     margin-top: 10px;
+     color: var(--text-color);
+}
+
+.experience-item ul li {
+    margin-bottom: 5px;
+}
+
+
+.download {
+    text-align: center;
+    padding: 30px;
+    border-radius: 8px;
+    background-color: var(--background-color);
+}
+
+/* Styling the download link to look like a button */
+#downloadButton {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-top: 20px;
+    background-color: var(--light-bg);
+    color: white;
+    text-decoration: none; /* Remove underline */
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+#downloadButton:hover {
+    background-color: var(--primary-color);
+}
+
+
+
+/* --- Home/Hero Section --- */
+.hero-section {
+    /* Background with overlay to ensure text is readable */
+    background: linear-gradient(rgba(40, 67, 54, 0.7), rgba(9, 17, 13, 0.7)), url('./Untitled\ design.png') no-repeat center center/cover;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center; 
+    padding: 0 5%; 
+    color: white; /* Ensure text is white */
+}
+
+.hero-image {
+    
+    height: 60%; 
+    width: auto; 
+    object-fit: fill;
+    flex-wrap: wrap;
+    margin-right: 50px;
+    margin-left: 100px;
+    border-radius: 0%;
+    box-shadow: var(--primary-color);
+    border-color: rgb(15, 73, 46);
+    background-origin: padding-box;
+    
+}
+
+.hero-content {
+    
+    flex-grow: 1;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* You can remove the background property here, it was only for the section */
+}
+
+.hero-content h1 {
+    font-size: 3em; /* Example styling */
+    margin-bottom: 0.25em;
+}
+
+.hero-content p {
+    font-size: 1.5em; /* Example styling */
+    margin-bottom: 1.5em;
+}
+
+.cta-button {
+   /* Adjusted width for better flexibility */
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #4CAF50; /* Example color */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    width: auto; 
+    margin-bottom: 20px; /* Space between button and social links */
+}
+
+.cta-button:hover {
+    background-color: #45a049;
+}
+
+.hero-section h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.hero-section p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.secimg {
+    height: 50%; 
+    width: auto; 
+    display: wrap;
+    object-fit: fill;
+    flex-wrap: wrap;
+    margin-right: 50px;
+    margin-left: 50px;
+    border-radius: 0%;
+    box-shadow: var(--primary-color);
+    border-color: rgb(15, 73, 46);
+    background-origin: padding-box;
+}
+
+/* --- Social Links Styles (NEW) --- */
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    background-color: var(--secondary-color); /* Dark background for contrast */
+    color: var(--text-color);
+    font-size: 1.5rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+/* --- Call to Action (CTA) Button --- */
+.cta-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--primary-color);
+    width: 20%;
+    color: var(--secondary-color); /* Changed text to dark green for contrast on bright button */
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+
+.cta-button:hover {
+    background-color: #1DD389; /* Slightly brighter primary color on hover */
+    transform: translateY(-2px);
+}
+
+/* --- Contact Form Styles --- */
+.contact-section form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-section input,
+.contact-section textarea {
+    padding: 15px;
+    border: 1px solid var(--light-bg);
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: #1a2a22; /* Slightly lighter input background for visibility */
+    color: var(--text-color);
+    transition: border-color 0.3s;
+}
+
+.contact-section input:focus,
+.contact-section textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* --- Portfolio Grid Styles --- */
+.portfolio-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/*for teh char*/
+
+.portfolio-item {
+    
+    border: 1px solid rgba(248, 249, 250, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-item:hover {
+    background-color: #198057a9;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(26, 160, 109, 0.4); /* Primary color shadow on hover */
+}
+
+.portfolio-item h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.portfolio-item p {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.item-link {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: var(--secondary-color); /* Medium green button */
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.item-link:hover {
+    background-color: var(--primary-color);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 0.9rem;
+}
+
+/* SERVICES SECTION*/
+
+:root {
+    --dark-bg: #0d0d0d;
+    --text-color: #f0f0f0;
+    --accent-color: #2afb92; /* The bright green color */
+}
+.container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    text-align: center; /* Center everything globally */
+    padding: 60px 20px; /* Add some overall padding */
+    max-width: 100%; /* Limit the width of the main content */
+    margin: 0 auto; /* Center the container itself */
+}
+
+/* --- Header Section --- */
+
+.content-section header {
+    margin-bottom: 80px;
+
+}
+.content-section header h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+.content-section header h2 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+.service-tag {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.service-tag h1 {
+    font-size: 15rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 1.5rem;
+    color: var(--text-color);
+}
+
+/* --- Services Grid --- */
+
+.services-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* Space between the cards */
+}
+
+/* Service Card Styling */
+.service-card {
+    flex: 2; /* Make all cards equally wide */
+    padding: 70px 60px;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle light border */
+    text-align: center;
+    display: flex;
+    width: 30%;
+    height: auto;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service-card h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.service-card p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7); /* Lighter text for the body */
+    text-align: justify;
+    
+}
+
+/* --- Icon Placeholder and Accent --- */
+
+.icon-placeholder {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--accent-color);
+    margin-bottom: 30px;
+    /* This section would be replaced by actual SVG or icon fonts */
+    /* For the image recreation, we'll create simple geometric shapes with CSS */
+    position: relative;
+    /* Basic style to remove the outer square for specific icons */
+    border: none; 
+}
+
+/* Custom CSS to approximate the specific icons */
+
+/* Website Design Icon (Two overlapping squares) */
+.website-icon::before,
+.website-icon::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--accent-color);
+    top: 0;
+    left: 0;
+}
+
+.website-icon::after {
+    transform: translate(8px, 8px); /* Offset one square */
+}
+
+/* Logo Design Icon (Diamond shape) */
+.logo-icon {
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid var(--accent-color);
+    transform: rotate(180deg);
+    /* In a real project, use an SVG. This is a very rough approximation. */
+}
+
+/* Apps Development Icon (Hourglass/X shape) */
+.apps-icon::before,
+.apps-icon::after {
+    content: '';
+    position: absolute;
+    width: 60px; 
+    height: 2px;
+    background: var(--accent-color);
+    top: 50%;
+    left: 0;
+}
+
+.apps-icon::before {
+    transform: rotate(60deg);
+}
+
+.apps-icon::after {
+    transform: rotate(-60deg);
+}
+.apps-icon {
+     /* Add the outer lines shown in the image */
+    border-left: 2px solid var(--accent-color);
+    border-right: 2px solid var(--accent-color);
+    height: 60px;
+    width: 60px;
+}
+
+/* for about section*/
+.contain {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px; /* Space between the cards */
+    align-items: center; /* Vertically center the content */
+    background-image: url(./bgabtme.png);
+}
+.content-section h6 {
+    font-style: oblique;
+    font-size: 2.5rem; 
+    font-weight: 300%;
+
+}
+.crd1 {
+    flex: 1; /* Adjusted to flex:1 for equal sharing; previous flex:2 was redundant for two items */
+    padding: 20px 20px; /* Reduced padding for better balance and responsiveness */
+    text-align: justify;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box; /* Ensure padding doesn't add to width */
+}
+
+.crd1 h1 {
+    font-family: 'Poppins', sans-serif; 
+    font-size: 1.5rem; /* Responsive font size, max 2.5rem for better readability */
+    color: #f0f0f0;
+    line-height: 1.4; /* Improved line height for long text */
+    margin: 0; /* Remove default margins */
+    font-style: italic;
+}
+
+.cdr2 {
+    flex: 1; /* Adjusted to flex:1 for equal sharing */
+    padding: 40px 30px; /* Reduced padding for better balance */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cdr2 .secimg {
+    max-width: 80%; /* Ensure image is responsive */
+    height: auto; /* Maintain aspect ratio */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+}
+
+/* Media query for responsiveness on smaller screens */
+@media (max-width: 768px) {
+    .contain {
+        flex-direction: column; /* Stack vertically on mobile */
+        gap: 30px;
+    }
+    
+    .crd1,
+    .cdr2 {
+        padding: 30px 20px; /* Further reduce padding on mobile */
+        flex: none; /* Allow natural width on stack */
+    }
+}
+
+
+/* --- Responsiveness for smaller screens --- */
+@media (max-width: 900px) {
+    .services-grid {
+        flex-direction: column; /* Stack cards vertically */
+    }
+    
+    .service-card {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+
+
+
+
+
+/* --- Responsiveness (Mobile View) --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .navbar nav {
+        margin-top: 10px;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+    }
+
+    .navbar ul li {
+        margin: 5px 0;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    .hero-image {
+        width: 50%;
+        height: auto;
+        margin: 20px 0;
+        
+    }
+    
+    .hero-content {
+        align-items: center;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-section p {
+        font-size: 1.2rem;
+    }
+
+    .content-section {
+        padding: 40px 5%;
+    }
+
+    .content-section h2 {
+        font-size: 2rem;
+    }
+}
